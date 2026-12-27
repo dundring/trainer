@@ -4,6 +4,8 @@ declare global {
   interface Window {
     toggleMock: () => void;
     mockHr: number | null;
+    /** Heart rate wanders around it, unless `mockHr` is set. */
+    mockHrTarget: number | null;
     mockWatt: number | null;
   }
 }

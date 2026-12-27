@@ -13,6 +13,11 @@ export const useHeartRateMonitorMock = (): HeartRateMonitorInterface => {
       if (isConnected) {
         if (typeof window.mockHr === 'number') {
           setHeartRate(window.mockHr);
+        } else if (typeof window.mockHrTarget === 'number') {
+          const target = window.mockHrTarget;
+          setHeartRate((prev) =>
+            randomIntFromIntervalBasedOnPrev(target - 3, target + 3, prev, 3)
+          );
         } else {
           setHeartRate((prev) =>
             randomIntFromIntervalBasedOnPrev(130, 150, prev, 5)

@@ -15,6 +15,7 @@ import { ModalContextProvider } from './context/ModalContext';
 import { DataContextProvider } from './context/DataContext';
 import { ActiveWorkoutContextProvider } from './context/ActiveWorkoutContext';
 import { MockProvider } from './context/MockContext';
+import { DemoRide } from './context/DemoRide';
 import { WakeLockContextProvider } from './context/WakeLockContext';
 import { OptionsContextProvider } from './context/OptionsContext';
 
@@ -39,6 +40,7 @@ root.render(
                           <WakeLockContextProvider>
                             <ModalContextProvider>
                               <ColorModeScript />
+                              <DemoRide />
                               <App />
                             </ModalContextProvider>
                           </WakeLockContextProvider>
