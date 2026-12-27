@@ -13,8 +13,11 @@ const theme = extendTheme(
         400: '#bdbdbd',
         500: '#9e9e9e',
         700: '#424242',
-        800: '#212121',
-        900: '#1a1a1a',
+        // NOTE: 800 (the dark background) and 900 (the bars) are Mantine's
+        // dark-7 and dark-8, so trainer's background matches web's. A step
+        // towards moving trainer to Mantine.
+        800: '#242424',
+        900: '#1f1f1f',
       },
     },
   },
