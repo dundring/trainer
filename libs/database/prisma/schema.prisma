@@ -63,3 +63,17 @@ model DataMigration {
   name        String   @unique
   dateApplied DateTime @default(now())
 }
+
+// User events from identity (POST /api/webhooks/identity) that have been
+// handled: makes a redelivery a no-op, and is the tombstone for re-applying
+// deletions after identity's database is restored. Kept 15 days, as long as
+// backups live.
+model IdentityEvent {
+  id         String   @id @db.Uuid
+  type       String
+  sub        String
+  occurredAt DateTime
+  handledAt  DateTime @default(now())
+
+  @@index([handledAt])
+}
