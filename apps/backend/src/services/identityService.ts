@@ -41,6 +41,9 @@ export const verifyAccessToken = async (token: string): Promise<string> => {
     issuer: identityUrl,
     audience,
   });
+  // WARN: A client token's sub is an app or service (identity calling us),
+  // not a user. Service tokens are only for the service endpoints.
+  if (payload.type === 'client') throw new Error('Not a user token');
   if (!payload.sub) throw new Error('Missing sub claim');
   return payload.sub;
 };
