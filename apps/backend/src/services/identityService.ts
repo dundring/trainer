@@ -53,6 +53,35 @@ export const verifyAccessToken = async (token: string): Promise<string> => {
   return payload.sub;
 };
 
+/** Services allowed to call trainer's service endpoints (a token's sub). */
+const allowedServices = ['identity'];
+
+/**
+ * Verifies a service token: identity calling trainer, never a user. Returns
+ * the calling service, or throws. The caller is trusted to say which user a
+ * request is about, so user tokens must never pass here.
+ */
+export const verifyServiceToken = async (
+  token: string,
+  scope: string
+): Promise<string> => {
+  const { payload } = await jose.jwtVerify(token, jwks, {
+    issuer: identityUrl,
+    audience,
+  });
+  const scopes =
+    typeof payload.scope === 'string' ? payload.scope.split(' ') : [];
+  if (
+    payload.type !== 'service' ||
+    !payload.sub ||
+    !allowedServices.includes(payload.sub) ||
+    !scopes.includes(scope)
+  ) {
+    throw new Error('Not an allowed service token');
+  }
+  return payload.sub;
+};
+
 let clientToken: { value: string; expiresAt: number } | null = null;
 
 const getClientToken = async (): Promise<string | null> => {
