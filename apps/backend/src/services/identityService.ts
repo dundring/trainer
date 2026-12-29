@@ -44,9 +44,7 @@ export const verifyAccessToken = async (token: string): Promise<string> => {
   // WARN: Only a user token's sub is a user. A service token's sub is
   // identity itself (type "service"). Service tokens are only for the service
   // endpoints.
-  // TODO: Require type "user" once identity #32 has been in prod for 15
-  // minutes; user tokens minted before it have no type.
-  if (payload.type !== undefined && payload.type !== 'user') {
+  if (payload.type !== 'user') {
     throw new Error('Not a user token');
   }
   if (!payload.sub) throw new Error('Missing sub claim');
