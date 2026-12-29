@@ -288,6 +288,18 @@ export const ProfileModalContent = ({ user, onClose }: Props) => {
                 Manage your Dundring account (sign-in methods, email)
                 <BoxArrowUpRight />
               </Link>
+              <Link
+                href={`${getEnv().identityUrl}/account/delete`}
+                fontSize="sm"
+                color="red.500"
+                alignItems="center"
+                isExternal
+                display="flex"
+                gap="5px"
+              >
+                Delete your account
+                <BoxArrowUpRight />
+              </Link>
             </Stack>
           </Stack>
         </ModalBody>
